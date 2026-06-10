@@ -35,4 +35,44 @@ public class DataHelper {
                 "123"
         );
     }
+
+    public static CardInfo getEmptyCardNumber() {
+        return new CardInfo(
+                "",
+                "12",
+                "27",
+                "IVAN IVANOV",
+                "123"
+        );
+    }
+
+    public static CardInfo getEmptyHolder() {
+        return new CardInfo(
+                "1111 2222 3333 4444",
+                "12",
+                "27",
+                "",
+                "123"
+        );
+    }
+
+    public static CardInfo getInvalidMonth() {
+        return new CardInfo(
+                "1111 2222 3333 4444",
+                "13",
+                "27",
+                "IVAN IVANOV",
+                "123"
+        );
+    }
+
+    public static CardInfo getShortCvv() {
+        return new CardInfo(
+                "1111 2222 3333 4444",
+                "12",
+                "27",
+                "IVAN IVANOV",
+                "12"
+        );
+    }
 }

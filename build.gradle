@@ -3,8 +3,8 @@ plugins {
     id 'io.qameta.allure' version '2.12.0'
 }
 
-group = 'ru.netology'
-version = '1.0-SNAPSHOT'
+group 'ru.netology'
+version '1.0-SNAPSHOT'
 
 java {
     sourceCompatibility = 11
@@ -13,18 +13,17 @@ java {
 compileJava.options.encoding = "UTF-8"
 compileTestJava.options.encoding = "UTF-8"
 
+allure {
+    version = "2.27.0"
+}
+
 repositories {
     mavenCentral()
 }
 
-def allureVersion = '2.29.1'
-
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.12.2')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testImplementation 'com.codeborne:selenide:6.19.1'
-
     testImplementation 'com.github.javafaker:javafaker:1.0.2'
 
     testCompileOnly 'org.projectlombok:lombok:1.18.36'
@@ -32,20 +31,12 @@ dependencies {
 
     testImplementation 'org.postgresql:postgresql:42.7.7'
 
-    testImplementation 'com.github.java-json-tools:json-schema-validator:2.2.14'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.3'
 
-    testImplementation "io.qameta.allure:allure-junit5:${allureVersion}"
-    testImplementation "io.qameta.allure:allure-selenide:${allureVersion}"
+    testImplementation 'io.qameta.allure:allure-selenide:2.27.0'
 }
 
 test {
     useJUnitPlatform()
-
-    systemProperties = [
-            'selenide.headless': 'false'
-    ]
-}
-
-allure {
-    version.set(allureVersion)
+    systemProperty 'selenide.headless', System.getProperty('selenide.headless')
 }

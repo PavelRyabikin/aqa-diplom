@@ -8,4 +8,9 @@ public class StartPage {
         $x("//span[text()='Купить']").click();
         return new PaymentPage();
     }
+
+    public PaymentPage payByCredit() {
+        $x("//span[text()='Купить в кредит']").click();
+        return new PaymentPage();
+    }
 }

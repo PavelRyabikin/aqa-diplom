@@ -42,6 +42,29 @@ public class SQLHelper {
         return status;
     }
 
+    public static String getCreditStatus() {
+        String status = null;
+
+        String query = "SELECT status " +
+                "FROM credit_request_entity " +
+                "ORDER BY created DESC " +
+                "LIMIT 1";
+
+        try (
+                Connection conn = getConnection();
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(query)
+        ) {
+            if (rs.next()) {
+                status = rs.getString("status");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return status;
+    }
+
     public static void cleanDatabase() {
         try (
                 Connection conn = getConnection();
