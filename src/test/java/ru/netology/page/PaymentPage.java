@@ -20,10 +20,10 @@ public class PaymentPage {
     }
 
     public void verifySuccessNotification() {
-        $x("//*[contains(text(),'Операция одобрена Банком')]").shouldBe(visible, Duration.ofSeconds(15));
+        $x("//div[contains(@class,'notification_status_ok')]").shouldBe(visible, Duration.ofSeconds(15));
     }
 
     public void verifyErrorNotification() {
-        $x("//*[contains(text(),'Ошибка')]").shouldBe(visible);
+        $x("//div[contains(@class,'notification_status_error')]").shouldBe(visible, Duration.ofSeconds(15));
     }
 }
