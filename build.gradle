@@ -27,6 +27,9 @@ dependencies {
 
     testImplementation 'com.github.javafaker:javafaker:1.0.2'
 
+    testCompileOnly 'org.projectlombok:lombok:1.18.36'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.36'
+
     testImplementation 'org.postgresql:postgresql:42.7.7'
 
     testImplementation 'com.github.java-json-tools:json-schema-validator:2.2.14'
