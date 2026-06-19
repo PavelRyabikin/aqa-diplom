@@ -20,13 +20,19 @@ public class PaymentPage {
     }
 
     public void verifySuccessNotification() {
-        $x("//div[contains(@class,'notification_status_ok')]")
-                .shouldBe(visible, Duration.ofSeconds(15));
+        var notification = $x("//div[contains(@class,'notification_status_ok')]");
+
+        notification.shouldBe(visible, Duration.ofSeconds(15));
+        notification.shouldHave(text("Успешно"));
+        notification.shouldHave(text("Операция одобрена Банком"));
     }
 
     public void verifyErrorNotification() {
-        $x("//div[contains(@class,'notification_status_error')]")
-                .shouldBe(visible, Duration.ofSeconds(15));
+        var notification = $x("//div[contains(@class,'notification_status_error')]");
+
+        notification.shouldBe(visible, Duration.ofSeconds(15));
+        notification.shouldHave(text("Ошибка"));
+        notification.shouldHave(text("Ошибка! Банк отказал в проведении операции."));
     }
 
     public void verifyCardNumberError(String expectedText) {
@@ -43,6 +49,12 @@ public class PaymentPage {
 
     public void verifyMonthError(String expectedText) {
         $x("//span[text()='Месяц']/..//span[@class='input__sub']")
+                .shouldBe(visible)
+                .shouldHave(text(expectedText));
+    }
+
+    public void verifyYearError(String expectedText) {
+        $x("//span[text()='Год']/..//span[@class='input__sub']")
                 .shouldBe(visible)
                 .shouldHave(text(expectedText));
     }

@@ -12,7 +12,6 @@ public class SmokeTest {
     @BeforeAll
     static void setup() {
         Configuration.baseUrl = "http://localhost:8080";
-        Configuration.browserSize = "1920x1080";
     }
 
     @Test

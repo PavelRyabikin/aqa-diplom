@@ -1,6 +1,5 @@
 package ru.netology.test;
 
-import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.*;
@@ -17,8 +16,6 @@ public class PaymentCreditTest {
     @BeforeAll
     static void setUpAll() {
         SelenideLogger.addListener("allure", new AllureSelenide().screenshots(true));
-        Configuration.headless = false;
-        Configuration.browserSize = "1920x1080";
     }
 
     @AfterAll
@@ -56,10 +53,24 @@ public class PaymentCreditTest {
     }
 
     @Test
-    void shouldFailCreditWithEmptyHolder() {
+    void shouldFailCreditWithUnknownCard() {
         PaymentPage paymentPage = new StartPage().payByCredit();
-        paymentPage.fillForm(DataHelper.getEmptyHolder());
-        paymentPage.verifyHolderError("Поле обязательно для заполнения");
+        paymentPage.fillForm(DataHelper.getUnknownCard());
+        paymentPage.verifyErrorNotification();
+    }
+
+    @Test
+    void shouldFailCreditWithEmptyMonth() {
+        PaymentPage paymentPage = new StartPage().payByCredit();
+        paymentPage.fillForm(DataHelper.getEmptyMonth());
+        paymentPage.verifyMonthError("Неверный формат");
+    }
+
+    @Test
+    void shouldFailCreditWithZeroMonth() {
+        PaymentPage paymentPage = new StartPage().payByCredit();
+        paymentPage.fillForm(DataHelper.getZeroMonth());
+        paymentPage.verifyMonthError("Неверно указан срок действия карты");
     }
 
     @Test
@@ -70,7 +81,42 @@ public class PaymentCreditTest {
     }
 
     @Test
-    void shouldFailCreditWithShortCVV() {
+    void shouldFailCreditWithPastYear() {
+        PaymentPage paymentPage = new StartPage().payByCredit();
+        paymentPage.fillForm(DataHelper.getPastYear());
+        paymentPage.verifyYearError("Истёк срок действия карты");
+    }
+
+    @Test
+    void shouldFailCreditWithTooFarYear() {
+        PaymentPage paymentPage = new StartPage().payByCredit();
+        paymentPage.fillForm(DataHelper.getFutureYear());
+        paymentPage.verifyYearError("Неверно указан срок действия карты");
+    }
+
+    @Test
+    void shouldFailCreditWithEmptyHolder() {
+        PaymentPage paymentPage = new StartPage().payByCredit();
+        paymentPage.fillForm(DataHelper.getEmptyHolder());
+        paymentPage.verifyHolderError("Поле обязательно для заполнения");
+    }
+
+    @Test
+    void shouldFailCreditWithRussianHolder() {
+        PaymentPage paymentPage = new StartPage().payByCredit();
+        paymentPage.fillForm(DataHelper.getRussianHolder());
+        paymentPage.verifyHolderError("Неверный формат");
+    }
+
+    @Test
+    void shouldFailCreditWithEmptyCvv() {
+        PaymentPage paymentPage = new StartPage().payByCredit();
+        paymentPage.fillForm(DataHelper.getEmptyCvv());
+        paymentPage.verifyCvvError("Неверный формат");
+    }
+
+    @Test
+    void shouldFailCreditWithShortCvv() {
         PaymentPage paymentPage = new StartPage().payByCredit();
         paymentPage.fillForm(DataHelper.getShortCvv());
         paymentPage.verifyCvvError("Неверный формат");
